@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周年纪念 & 圣诞礼物推荐清单</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #fdf5e6; /* 暖色调背景 */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+        .filter-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .gift-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .gift-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gift-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .gift-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .gift-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .gift-desc {
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .tags {
+            margin-top: auto;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #fce4ec;
+            color: #c2185b;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-right: 5px;
+        }
+        .platform {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        .no-results {
+            text-align: center;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <h1>🎁 老婆专属礼物推荐清单 (预算 ~5000元)</h1>
+            
+            <div class="filter-section">
+                <p>实用且好看 | 周年纪念 & 圣诞节</p>
+            </div>
+
+            <div v-if="gifts && gifts.length > 0">
+                <div v-for="(gift, index) in gifts" :key="index" class="gift-card">
+                    <div class="gift-header">
+                        <span class="gift-name">{{ gift.name }}</span>
+                        <span class="gift-price">约 ¥{{ gift.price }}</span>
+                    </div>
+                    <div class="gift-desc">{{ gift.description }}</div>
+                    <div class="gift-reason">
+                        <strong>推荐理由：</strong> {{ gift.reason }}
+                    </div>
+                    <div class="tags" style="margin-top: 10px;">
+                        <span class="platform">推荐平台：{{ gift.platform }}</span>
+                        <span class="tag">{{ gift.category }}</span>
+                    </div>
+                </div>
+            </div>
+            <div v-else class="no-results">
+                没有找到推荐的礼物。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                gifts: [
+                    {
+                        name: "戴森 (Dyson) Airwrap 多功能造型器",
+                        price: "3500-3990",
+                        description: "集干发、卷发、顺发于一体，不伤发质，科技感强。",
+                        reason: "颜值高，每天都能用到，非常实用且能提升生活幸福感。适合爱美、平时会打理头发的女生。",
+                        platform: "京东/天猫",
+                        category: "个人护理"
+                    },
+                    {
+                        name: "石头 (Roborock) 扫拖机器人 G20/P10 Pro",
+                        price: "4000-5000",
+                        description: "全自动上下水，自动集尘、洗拖布，解放双手的清洁神器。",
+                        reason: "极其“实用”，把家务时间省下来享受生活。外观现代简洁，不突兀。",
+                        platform: "京东/淘宝",
+                        category: "智能家居"
+                    },
+                    {
+                        name: "极米 (XGIMI) H6 4K 家用投影仪",
+                        price: "4999-5200",
+                        description: "4K超高清分辨率，色彩还原度高，适合卧室或客厅观影。",
+                        reason: "提升居家氛围感的神器，周末一起看电影非常浪漫。外观设计通常比较有家居感。",
+                        platform: "京东",
+                        category: "数码影音"
+                    },
+                    {
+                        name: "赫曼米勒 (Herman Miller) Sayl 人体工学椅",
+                        price: "4500-5500",
+                        description: "设计灵感来自金门大桥，颜值极高的人体工学椅，保护腰椎。",
+                        reason: "如果老婆经常需要久坐办公，这把椅子既是家具艺术品，又能实实在在呵护她的健康。",
+                        platform: "天猫/京东",
+                        category: "家居办公"
+                    },
+                    {
+                        name: "德龙 (De'Longhi) 全自动咖啡机",
+                        price: "4000-5000",
+                        description: "一键制作意式浓缩、卡布奇诺，操作便捷，外观复古或现代。",
+                        reason: "适合爱喝咖啡的女生，早起一杯香浓咖啡开启一天。放在家里也是很好的装饰。",
+                        platform: "京东/天猫旗舰店",
+                        category: "厨房电器"
+                    },
+                    {
+                        name: "周大福/周生生 传承系列 古法金手镯",
+                        price: "4500-5500 (视克重而定)",
+                        description: "哑光质感，古法工艺，设计简约大方，不俗气。",
+                        reason: "虽是首饰但“实用”（保值），而且古法金现在的设计非常符合年轻审美，百搭且寓意好（情比金坚）。",
+                        platform: "天猫/京东",
+                        category: "珠宝首饰"
+                    },
+                    {
+                        name: "东芝 (Toshiba) 微蒸烤一体机",
+                        price: "4000-5000",
+                        description: "集微波炉、蒸箱、烤箱、空气炸锅于一体，节省厨房空间。",
+                        reason: "对于喜欢烹饪或喜欢吃美食的女生非常实用，颜值通常很高（水波炉设计），提升下厨体验。",
+                        platform: "京东",
+                        category: "厨房电器"
+                    },
+                    {
+                        name: "Apple Watch Series 9 (不锈钢款) 或 Ultra",
+                        price: "4000-5500",
+                        description: "健康监测、运动记录、消息提醒，不锈钢款更像首饰。",
+                        reason: "实用性极强的科技配饰，关注她的健康（睡眠、心率等），搭配好看的表带非常时尚。",
+                        platform: "京东/天猫",
+                        category: "智能穿戴"
+                    },
+                    {
+                        name: "高端真丝床品四件套 (如太湖雪、罗莱)",
+                        price: "3000-5000",
+                        description: "100%桑蚕丝，触感丝滑，对皮肤和头发都好。",
+                        reason: "极致的贴身实用，每天睡觉都能感受到的舒适，提升睡眠质量，外观非常有高级感。",
+                        platform: "天猫/京东",
+                        category: "居家生活"
+                    },
+                    {
+                        name: "大疆 (DJI) Pocket 3 全能套装",
+                        price: "4000-4500",
+                        description: "口袋云台相机，自带屏幕，画质好，美颜自然，Vlog神器。",
+                        reason: "如果老婆喜欢记录生活、拍视频或旅游，这个比手机更好用且轻便，非常有科技感的“玩具”。",
+                        platform: "京东/天猫",
+                        category: "数码摄影"
+                    }
+                ]
+            },
+            methods: {
+                // 如果需要交互逻辑，写在这里
+                // 必须使用 Vue 2 写法
+                // 禁止使用可选链 (?.), 例如 this.user?.name 是禁止的
+                // 应该使用 this.user && this.user.name
+            }
+        });
+    </script>
+</body>
+</html>
