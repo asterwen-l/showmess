@@ -241,14 +241,17 @@ export default {
     },
 
     createPhotoPlaceholders() {
-      // 创建照片粒子 (初始几张占位)
-      const initialPhotos = [
-        'https://picsum.photos/id/101/400/400',
-        'https://picsum.photos/id/102/400/400',
-        'https://picsum.photos/id/103/400/400',
-        'https://picsum.photos/id/104/400/400',
-      ];
-      initialPhotos.forEach(url => this.addPhoto(url));
+      // 默认填充 100 张图片
+      // 使用 loremflickr 获取人像/模特类图片来模拟"美女图片"的需求
+      // 使用 lock 参数确保每张图片不同但刷新后保持一致
+      for (let i = 0; i < 100; i++) {
+        // 尺寸设置为 300x400 以优化加载性能
+        const url = `https://loremflickr.com/300/400/girl,model,fashion?lock=${i}`;
+        // 稍微延时加载，避免瞬间卡顿
+        setTimeout(() => {
+            this.addPhoto(url);
+        }, i * 30);
+      }
     },
 
     addPhoto(url) {
